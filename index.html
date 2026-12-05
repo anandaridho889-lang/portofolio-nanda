@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portofolio Biodata — Ananda Ridho Ardana</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-stadium: #060b10;
+      --card-surface: rgba(13, 23, 33, 0.88);
+      --neon-emerald: #00f59b;
+      --neon-cyan: #00d2ff;
+      --neon-gold: #ffd166;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-stadium);
+      color: #f1f5f9;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 15%, rgba(0, 245, 155, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 88% 80%, rgba(0, 210, 255, 0.14) 0%, transparent 45%),
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+    }
+
+    .font-orbitron {
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    .glass-panel {
+      background: var(--card-surface);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(0, 245, 155, 0.22);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    .stadium-line {
+      height: 5px;
+      background: linear-gradient(90deg, var(--neon-emerald), var(--neon-cyan), var(--neon-gold));
+    }
+
+    .avatar-glow {
+      box-shadow: 0 0 28px rgba(0, 245, 155, 0.28);
+      border: 2px solid var(--neon-emerald);
+    }
+
+    .slot-card {
+      background: rgba(8, 15, 22, 0.92);
+      border: 1.5px dashed rgba(148, 163, 184, 0.35);
+      transition: all 0.22s ease;
+    }
+
+    .slot-card:hover {
+      border-color: var(--neon-emerald);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.5);
+    }
+
+    .slot-card.filled {
+      border-style: solid;
+      border-color: rgba(0, 245, 155, 0.45);
+    }
+
+    .editable-input {
+      background: rgba(6, 12, 18, 0.95);
+      border: 1px solid rgba(0, 210, 255, 0.55);
+      color: #ffffff;
+      border-radius: 0.65rem;
+      padding: 0.45rem 0.7rem;
+      width: 100%;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .editable-input:focus {
+      border-color: var(--neon-emerald);
+      box-shadow: 0 0 0 3px rgba(0, 245, 155, 0.18);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-400 selection:text-slate-950">
+  <!-- Garis Neon Atas -->
+  <div class="stadium-line w-full"></div>
+
+  <!-- Bilah Kontrol Permanen & Status -->
+  <header class="sticky top-0 z-40 bg-slate-950/85 backdrop-blur-md border-b border-emerald-500/20">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <span class="inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span id="save-status" class="text-xs sm:text-sm font-semibold text-emerald-300">
+          Penyimpanan Permanen Aktif (Tersimpan Otomatis)
+        </span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btn-toggle-edit" type="button" onclick="toggleEditMode()"
+          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-400/40 hover:bg-cyan-400 hover:text-slate-950 transition">
+          ✏️ Mode Edit Biodata
+        </button>
+
+        <button id="btn-save-permanent" type="button" onclick="saveAllManually()"
+          class="hidden px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-400 text-slate-950 hover:bg-emerald-300 shadow-lg shadow-emerald-500/25 transition">
+          💾 Simpan Permanen
+        </button>
+
+        <button type="button" onclick="exportPermanentHtml()"
+          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-400/15 text-amber-300 border border-amber-400/40 hover:bg-amber-400 hover:text-slate-950 transition"
+          title="Unduh file salinan permanen lengkap dengan foto yang sudah diisi">
+          📥 Unduh Salinan Permanen
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-8 sm:py-10 space-y-8">
+    <!-- Lencana Tema -->
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-extrabold tracking-widest uppercase bg-emerald-400/10 text-emerald-300 border border-emerald-400/30">
+        ⚽ STRIKER ARENA • BIODATA & CREATOR PORTFOLIO
+      </span>
+      <span class="text-xs text-slate-400">
+        Semua editan & foto tersimpan permanen di perangkat ini
+      </span>
+    </div>
+
+    <!-- KARTU BIODATA UTAMA -->
+    <section class="glass-panel rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+      <div class="hidden md:block absolute right-6 top-3 font-orbitron text-7xl font-black text-white/[0.03] select-none pointer-events-none">
+        NO. 10
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-[240px_1fr] gap-8 items-center">
+        <!-- Kolom Foto Profil -->
+        <div class="flex flex-col items-center gap-3">
+          <div onclick="document.getElementById('input-avatar').click()"
+            class="avatar-glow w-52 h-60 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-950 overflow-hidden relative flex items-center justify-center text-center cursor-pointer group">
+            <div id="avatar-placeholder" class="p-4 text-slate-400 text-xs">
+              <span class="block text-4xl mb-2">📸</span>
+              Klik di sini untuk<br><strong class="text-emerald-300">Isi Foto Profil</strong>
+            </div>
+            <img id="avatar-img" src="" alt="Foto Profil Ananda Ridho Ardana" class="hidden w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-slate-950/60 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-xs font-bold text-emerald-300">
+              Ganti Foto Profil
+            </div>
+          </div>
+
+          <input type="file" id="input-avatar" accept="image/*" class="hidden" />
+          <button type="button" onclick="document.getElementById('input-avatar').click()"
+            class="w-52 py-2.5 px-4 rounded-xl text-xs font-extrabold bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 hover:opacity-95 shadow-md shadow-emerald-500/20 transition">
+            Pilih / Ganti Foto Profil
+          </button>
+          <button id="btn-remove-avatar" type="button" onclick="removeAvatar()"
+            class="hidden w-52 py-1.5 px-3 rounded-xl text-xs font-semibold text-rose-400 border border-rose-500/35 hover:bg-rose-500/15 transition">
+            Hapus Foto Profil
+          </button>
+        </div>
+
+        <!-- Kolom Data Biodata -->
+        <div>
+          <div id="header-display">
+            <h1 id="display-hero-name" class="font-orbitron text-2xl sm:text-4xl font-black tracking-wide bg-gradient-to-r from-white via-emerald-200 to-emerald-400 bg-clip-text text-transparent">
+              ANANDA RIDHO ARDANA
+            </h1>
+            <p id="display-hero-subtitle" class="text-cyan-300 font-semibold text-sm mt-1 mb-6">
+              Pelajar SMPN 57 Batam • Calon Pemain Bola & Editor Kreatif
+            </p>
+          </div>
+
+          <!-- Grid 7 Poin Biodata -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5" id="biodata-grid">
+            <!-- Nama -->
+            <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-3.5 hover:border-cyan-400/40 transition">
+              <div class="text-[11px] uppercase tracking-wider text-slate-400 mb-1">1. Nama Lengkap</div>
+              <div id="val-nama" class="text-sm sm:text-base font-bold text-white">Ananda Ridho Ardana</div>
+              <input id="inp-nama" type="text" class="editable-input hidden text-sm" value="Ananda Ridho Ardana" />
+            </div>
+
+            <!-- NISN -->
+            <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-3.5 hover:border-cyan-400/40 transition">
+              <div class="text-[11px] uppercase tracking-wider text-slate-400 mb-1">2. NISN</div>
+              <div id="val-nisn" class="text-sm sm:text-base font-bold text-white">0117023953</div>
+              <input id="inp-nisn" type="text" class="editable-input hidden text-sm" value="0117023953" />
+            </div>
+
+            <!-- Jenis Kelamin -->
+            <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-3.5 hover:border-cyan-400/40 transition">
+              <div class="text-[11px] uppercase tracking-wider text-slate-400 mb-1">3. Jenis Kelamin</div>
+              <div id="val-gender" class="text-sm sm:text-base font-bold text-white">Laki-Laki</div>
+              <select id="inp-gender" class="editable-input hidden text-sm">
+                <option value="Laki-Laki">Laki-Laki</option>
+                <option value="Perempuan">Perempuan</option>
+              </select>
+            </div>
+
+            <!-- Agama -->
+            <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-3.5 hover:border-cyan-400/40 transition">
+              <div class="text-[11px] uppercase tracking-wider text-slate-400 mb-1">4. Agama</div>
+              <div id="val-agama" class="text-sm sm:text-base font-bold text-white">Islam</div>
+              <input id="inp-agama" type="text" class="editable-input hidden text-sm" value="Islam" />
+            </div>
+
+            <!-- Asal Sekolah -->
+            <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-3.5 hover:border-cyan-400/40 transition">
+              <div class="text-[11px] uppercase tracking-wider text-slate-400 mb-1">5. Asal Sekolah</div>
+              <div id="val-sekolah" class="text-sm sm:text-base font-bold text-white">SMPN 57 Batam</div>
+              <input id="inp-sekolah" type="text" class="editable-input hidden text-sm" value="SMPN 57 Batam" />
+            </div>
+
+            <!-- Cita-Cita -->
+            <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-3.5 hover:border-cyan-400/40 transition">
+              <div class="text-[11px] uppercase tracking-wider text-slate-400 mb-1">6. Cita-Cita</div>
+              <div id="val-citacita" class="text-sm sm:text-base font-bold text-emerald-300">⚽ Pemain Bola</div>
+              <input id="inp-citacita" type="text" class="editable-input hidden text-sm" value="⚽ Pemain Bola" />
+            </div>
+
+            <!-- Hobi -->
+            <div class="sm:col-span-2 lg:col-span-3 bg-white/[0.03] border border-white/10 rounded-2xl p-3.5 hover:border-cyan-400/40 transition">
+              <div class="text-[11px] uppercase tracking-wider text-slate-400 mb-1">7. Hobi</div>
+              <div id="val-hobi" class="text-sm sm:text-base font-bold text-cyan-300">🎮 Main Game</div>
+              <input id="inp-hobi" type="text" class="editable-input hidden text-sm" value="🎮 Main Game" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KATA-KATA MOTIVASI KEHIDUPAN -->
+    <section class="rounded-3xl p-6 sm:p-7 bg-gradient-to-r from-emerald-500/10 via-cyan-500/10 to-amber-500/10 border border-cyan-400/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <h2 class="font-orbitron text-base sm:text-lg font-bold text-emerald-300 flex items-center gap-2">
+          🔥 KATA-KATA MOTIVASI KEHIDUPAN
+        </h2>
+        <button type="button" onclick="cycleMotivation()"
+          class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-400/15 text-amber-300 border border-amber-400/35 hover:bg-amber-400 hover:text-slate-950 transition">
+          ↻ Ganti Motivasi
+        </button>
+      </div>
+
+      <blockquote id="val-motivasi" class="text-sm sm:text-base leading-relaxed italic text-slate-200 border-l-4 border-amber-400 pl-4 py-1">
+        "Hidup itu seperti pertandingan sepak bola dan level dalam game: kamu tidak akan pernah mencetak gol atau naik level jika takut melangkah, jatuh, dan mencoba lagi. Terus berlatih, berkarya, dan kejar mimpimu sampai peluit akhir berbunyi!"
+      </blockquote>
+      <textarea id="inp-motivasi" rows="3" class="editable-input hidden text-sm mt-2"></textarea>
+    </section>
+
+    <!-- GALERI 15 FOTO PENGHASILAN DALAM MENGEDIT -->
+    <section class="glass-panel rounded-3xl p-6 sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+        <div>
+          <h2 class="font-orbitron text-lg sm:text-xl font-bold text-emerald-300">
+            💰 FOTO PENGHASILAN DALAM MENGEDIT SAYA
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">
+            Isi hingga <strong class="text-slate-200">15 foto</strong> bukti hasil karya atau penghasilan mengedit Anda. Setiap foto otomatis tersimpan permanen.
+          </p>
+        </div>
+
+        <div id="photo-counter" class="px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold bg-cyan-400/15 text-cyan-300 border border-cyan-400/35">
+          Terisi: 0 / 15 Foto
+        </div>
+      </div>
+
+      <div id="gallery-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center text-xs text-slate-500 pt-2 pb-6">
+      Portofolio Biodata Permanen • <strong id="footer-name" class="text-slate-300">Ananda Ridho Ardana</strong> — <span id="footer-school">SMPN 57 Batam</span>
+    </footer>
+  </main>
+
+  <!-- Modal Lightbox Zoom Foto -->
+  <div id="zoom-modal" onclick="closeModal()"
+    class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-sm items-center justify-center p-4">
+    <button type="button" onclick="closeModal()"
+      class="absolute top-5 right-6 w-10 h-10 rounded-full bg-rose-500 text-white font-bold text-xl flex items-center justify-center shadow-lg">
+      ×
+    </button>
+    <img id="zoom-img" src="" alt="Perbesar Foto" class="max-w-[92vw] max-h-[85vh] rounded-2xl border-2 border-emerald-400 shadow-2xl" />
+  </div>
+
+  <!-- Kotak Pesan Notifikasi (Pengganti alert) -->
+  <div id="toast-box"
+    class="fixed bottom-5 right-5 z-50 hidden max-w-sm px-4 py-3 rounded-2xl bg-slate-900 border border-emerald-400/50 text-emerald-300 text-xs sm:text-sm font-semibold shadow-2xl">
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. DATABASE PERMANEN (IndexedDB) AGAR FOTO & BIODATA TIDAK PERNAH HILANG
+    // =========================================================================
+    const DB_NAME = 'PortofolioPermanen_Ridho_DB';
+    const DB_VERSION = 1;
+    const STORE_NAME = 'portfolio_store';
+    const TOTAL_SLOTS = 15;
+
+    const DEFAULT_STATE = {
+      nama: 'Ananda Ridho Ardana',
+      nisn: '0117023953',
+      gender: 'Laki-Laki',
+      agama: 'Islam',
+      sekolah: 'SMPN 57 Batam',
+      citacita: '⚽ Pemain Bola',
+      hobi: '🎮 Main Game',
+      motivasi: '"Hidup itu seperti pertandingan sepak bola dan level dalam game: kamu tidak akan pernah mencetak gol atau naik level jika takut melangkah, jatuh, dan mencoba lagi. Terus berlatih, berkarya, dan kejar mimpimu sampai peluit akhir berbunyi!"',
+      avatar: '',
+      photos: {} // { 1: dataUrl, 2: dataUrl, ... }
+    };
+
+    // Mendukung pemulihan otomatis jika file ini adalah hasil ekspor permanen
+    let appState = window.__EMBEDDED_PORTFOLIO_STATE__
+      ? JSON.parse(JSON.stringify(window.__EMBEDDED_PORTFOLIO_STATE__))
+      : JSON.parse(JSON.stringify(DEFAULT_STATE));
+
+    let isEditMode = false;
+    let dbInstance = null;
+
+    const MOTIVATION_QUOTES = [
+      '"Hidup itu seperti pertandingan sepak bola dan level dalam game: kamu tidak akan pernah mencetak gol atau naik level jika takut melangkah, jatuh, dan mencoba lagi. Terus berlatih, berkarya, dan kejar mimpimu sampai peluit akhir berbunyi!"',
+      '"Bakat membawamu masuk ke lapangan, tetapi disiplin, latihan keras, dan doa yang membuatmu menjadi juara sejati dalam kehidupan."',
+      '"Jangan pernah meremehkan langkah kecil hari ini. Setiap latihan di lapangan dan setiap karya editan yang kamu selesaikan adalah bekal untuk masa depan besarmu."',
+      '"Kegagalan bukan akhir dari permainan, melainkan kesempatan untuk bangkit dengan strategi yang lebih matang dan mental yang lebih kuat."'
+    ];
+    let quoteIndex = 0;
+
+    function showToast(message) {
+      const box = document.getElementById('toast-box');
+      box.textContent = message;
+      box.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 3200);
+    }
+
+    function updateStatusIndicator(text) {
+      document.getElementById('save-status').textContent = text;
+    }
+
+    // Membuka atau membuat IndexedDB
+    function openDatabase() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) {
+          reject(new Error('IndexedDB tidak didukung'));
+          return;
+        }
+        const request = indexedDB.open(DB_NAME, DB_VERSION);
+        request.onupgradeneeded = function (event) {
+          const db = event.target.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) {
+            db.createObjectStore(STORE_NAME);
+          }
+        };
+        request.onsuccess = function (event) {
+          dbInstance = event.target.result;
+          resolve(dbInstance);
+        };
+        request.onerror = function (event) {
+          reject(event.target.error);
+        };
+      });
+    }
+
+    // Menyimpan seluruh state ke IndexedDB secara permanen
+    async function persistStateToDB() {
+      updateStatusIndicator('Menyimpan secara permanen...');
+      try {
+        if (!dbInstance) await openDatabase();
+        await new Promise((resolve, reject) => {
+          const tx = dbInstance.transaction(STORE_NAME, 'readwrite');
+          const store = tx.objectStore(STORE_NAME);
+          const req = store.put(appState, 'main_data');
+          req.onsuccess = () => resolve();
+          req.onerror = () => reject(req.error);
+        });
+        const now = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+        updateStatusIndicator(`Tersimpan Permanen (${now})`);
+      } catch (err) {
+        console.error('Gagal menyimpan ke IndexedDB:', err);
+        updateStatusIndicator('Tersimpan di Sesi Aktif');
+      }
+    }
+
+    // Memuat data permanen dari IndexedDB
+    async function loadStateFromDB() {
+      try {
+        await openDatabase();
+        const saved = await new Promise((resolve, reject) => {
+          const tx = dbInstance.transaction(STORE_NAME, 'readonly');
+          const store = tx.objectStore(STORE_NAME);
+          const req = store.get('main_data');
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+
+        if (saved && typeof saved === 'object') {
+          appState = {
+            ...DEFAULT_STATE,
+            ...saved,
+            photos: saved.photos || {}
+          };
+          updateStatusIndicator('Data Permanen Dimuat');
+        } else if (window.__EMBEDDED_PORTFOLIO_STATE__) {
+          await persistStateToDB();
+        }
+      } catch (err) {
+        console.warn('Menggunakan data bawaan:', err);
+      }
+    }
+
+    // =========================================================================
+    // 2. KOMPRESI GAMBAR OTOMATIS AGAR CEPAT & RINGAN DISIMPAN PERMANEN
+    // =========================================================================
+    function compressImageFile(file, maxWidth = 900, quality = 0.82) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          const img = new Image();
+          img.onload = function () {
+            const canvas = document.createElement('canvas');
+            let width = img.width;
+            let height = img.height;
+
+            if (width > maxWidth) {
+              height = Math.round((height * maxWidth) / width);
+              width = maxWidth;
+            }
+
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // =========================================================================
+    // 3. RENDER TAMPILAN & MODE EDIT BIODATA PERMANEN
+    // =========================================================================
+    function renderAll() {
+      // Biodata teks
+      document.getElementById('display-hero-name').textContent = appState.nama.toUpperCase();
+      document.getElementById('display-hero-subtitle').textContent =
+        `Pelajar ${appState.sekolah} • ${appState.citacita.replace(/^[^\w\s]+\s*/, '')} & Editor Kreatif`;
+
+      document.getElementById('val-nama').textContent = appState.nama;
+      document.getElementById('val-nisn').textContent = appState.nisn;
+      document.getElementById('val-gender').textContent = appState.gender;
+      document.getElementById('val-agama').textContent = appState.agama;
+      document.getElementById('val-sekolah').textContent = appState.sekolah;
+      document.getElementById('val-citacita').textContent = appState.citacita;
+      document.getElementById('val-hobi').textContent = appState.hobi;
+      document.getElementById('val-motivasi').textContent = appState.motivasi;
+
+      document.getElementById('footer-name').textContent = appState.nama;
+      document.getElementById('footer-school').textContent = appState.sekolah;
+
+      // Sinkronkan input edit
+      document.getElementById('inp-nama').value = appState.nama;
+      document.getElementById('inp-nisn').value = appState.nisn;
+      document.getElementById('inp-gender').value = appState.gender;
+      document.getElementById('inp-agama').value = appState.agama;
+      document.getElementById('inp-sekolah').value = appState.sekolah;
+      document.getElementById('inp-citacita').value = appState.citacita;
+      document.getElementById('inp-hobi').value = appState.hobi;
+      document.getElementById('inp-motivasi').value = appState.motivasi;
+
+      // Foto Profil
+      const avatarImg = document.getElementById('avatar-img');
+      const avatarPlaceholder = document.getElementById('avatar-placeholder');
+      const btnRemoveAvatar = document.getElementById('btn-remove-avatar');
+
+      if (appState.avatar) {
+        avatarImg.src = appState.avatar;
+        avatarImg.classList.remove('hidden');
+        avatarPlaceholder.classList.add('hidden');
+        btnRemoveAvatar.classList.remove('hidden');
+      } else {
+        avatarImg.src = '';
+        avatarImg.classList.add('hidden');
+        avatarPlaceholder.classList.remove('hidden');
+        btnRemoveAvatar.classList.add('hidden');
+      }
+
+      // Galeri 15 Foto
+      renderGallery();
+    }
+
+    function toggleEditMode() {
+      isEditMode = !isEditMode;
+      const fields = ['nama', 'nisn', 'gender', 'agama', 'sekolah', 'citacita', 'hobi', 'motivasi'];
+      const btnToggle = document.getElementById('btn-toggle-edit');
+      const btnSave = document.getElementById('btn-save-permanent');
+
+      fields.forEach(key => {
+        const valEl = document.getElementById('val-' + key);
+        const inpEl = document.getElementById('inp-' + key);
+        if (isEditMode) {
+          valEl.classList.add('hidden');
+          inpEl.classList.remove('hidden');
+        } else {
+          valEl.classList.remove('hidden');
+          inpEl.classList.add('hidden');
+        }
+      });
+
+      if (isEditMode) {
+        btnToggle.textContent = '✖ Batal Edit';
+        btnSave.classList.remove('hidden');
+        showToast('Mode Edit aktif! Ubah data lalu klik "Simpan Permanen".');
+      } else {
+        btnToggle.textContent = '✏️ Mode Edit Biodata';
+        btnSave.classList.add('hidden');
+        renderAll();
+      }
+    }
+
+    async function saveAllManually() {
+      appState.nama = document.getElementById('inp-nama').value.trim() || DEFAULT_STATE.nama;
+      appState.nisn = document.getElementById('inp-nisn').value.trim() || DEFAULT_STATE.nisn;
+      appState.gender = document.getElementById('inp-gender').value;
+      appState.agama = document.getElementById('inp-agama').value.trim() || DEFAULT_STATE.agama;
+      appState.sekolah = document.getElementById('inp-sekolah').value.trim() || DEFAULT_STATE.sekolah;
+      appState.citacita = document.getElementById('inp-citacita').value.trim() || DEFAULT_STATE.citacita;
+      appState.hobi = document.getElementById('inp-hobi').value.trim() || DEFAULT_STATE.hobi;
+      appState.motivasi = document.getElementById('inp-motivasi').value.trim() || DEFAULT_STATE.motivasi;
+
+      await persistStateToDB();
+      if (isEditMode) {
+        toggleEditMode();
+      } else {
+        renderAll();
+      }
+      showToast('✅ Semua perubahan biodata berhasil disimpan permanen!');
+    }
+
+    async function cycleMotivation() {
+      quoteIndex = (quoteIndex + 1) % MOTIVATION_QUOTES.length;
+      appState.motivasi = MOTIVATION_QUOTES[quoteIndex];
+      renderAll();
+      await persistStateToDB();
+      showToast('✨ Kata motivasi diperbarui & disimpan permanen!');
+    }
+
+    // Event unggah foto profil
+    document.getElementById('input-avatar').addEventListener('change', async function (e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        const compressed = await compressImageFile(file, 700, 0.85);
+        appState.avatar = compressed;
+        renderAll();
+        await persistStateToDB();
+        showToast('📸 Foto profil berhasil disimpan permanen!');
+      } catch (err) {
+        showToast('Gagal memproses foto profil.');
+      }
+    });
+
+    async function removeAvatar() {
+      appState.avatar = '';
+      document.getElementById('input-avatar').value = '';
+      renderAll();
+      await persistStateToDB();
+      showToast('Foto profil dihapus.');
+    }
+
+    // =========================================================================
+    // 4. GALERI 15 FOTO PENGHASILAN MENGEDIT
+    // =========================================================================
+    function renderGallery() {
+      const grid = document.getElementById('gallery-grid');
+      grid.innerHTML = '';
+      let filledCount = 0;
+
+      for (let i = 1; i <= TOTAL_SLOTS; i++) {
+        const photoData = appState.photos[i] || '';
+        if (photoData) filledCount++;
+
+        const card = document.createElement('div');
+        card.className = `slot-card rounded-2xl p-2.5 flex flex-col justify-between ${photoData ? 'filled' : ''}`;
+
+        card.innerHTML = `
+          <div onclick="handleSlotPreview(${i})"
+            class="w-full h-36 sm:h-40 rounded-xl bg-slate-900/90 overflow-hidden flex flex-col items-center justify-center mb-2.5 cursor-pointer relative group">
+            ${
+              photoData
+                ? `<img src="${photoData}" alt="Foto Penghasilan ${i}" class="w-full h-full object-cover" />
+                   <div class="absolute inset-0 bg-slate-950/50 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-xs font-bold text-emerald-300">
+                     🔍 Perbesar
+                   </div>`
+                : `<div class="text-center p-2 text-slate-400 text-xs">
+                     <span class="block font-extrabold text-slate-200 text-sm mb-0.5">Foto #${i}</span>
+                     Klik untuk isi foto
+                   </div>`
+            }
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <input type="file" id="slot-file-${i}" accept="image/*" class="hidden" onchange="handleSlotUpload(event, ${i})" />
+            <button type="button" onclick="document.getElementById('slot-file-${i}').click()"
+              class="flex-1 py-1.5 px-2 rounded-lg text-[11px] font-bold bg-emerald-400/15 text-emerald-300 border border-emerald-400/35 hover:bg-emerald-400 hover:text-slate-950 transition">
+              ${photoData ? 'Ganti #' + i : '+ Isi Foto #' + i}
+            </button>
+            ${
+              photoData
+                ? `<button type="button" onclick="deleteSlotPhoto(${i})" title="Hapus Foto"
+                     class="py-1.5 px-2.5 rounded-lg text-[11px] font-bold bg-rose-500/15 text-rose-400 border border-rose-500/35 hover:bg-rose-500 hover:text-white transition">
+                     ✕
+                   </button>`
+                : ''
+            }
+          </div>
+        `;
+
+        grid.appendChild(card);
+      }
+
+      document.getElementById('photo-counter').textContent = `Terisi: ${filledCount} / ${TOTAL_SLOTS} Foto`;
+    }
+
+    async function handleSlotUpload(event, slotNumber) {
+      const file = event.target.files[0];
+      if (!file) return;
+      try {
+        const compressed = await compressImageFile(file, 950, 0.82);
+        appState.photos[slotNumber] = compressed;
+        renderGallery();
+        await persistStateToDB();
+        showToast(`✅ Foto #${slotNumber} berhasil disimpan permanen!`);
+      } catch (err) {
+        showToast('Gagal memuat foto. Coba pilih gambar lain.');
+      }
+    }
+
+    async function deleteSlotPhoto(slotNumber) {
+      delete appState.photos[slotNumber];
+      renderGallery();
+      await persistStateToDB();
+      showToast(`Foto #${slotNumber} telah dihapus.`);
+    }
+
+    function handleSlotPreview(slotNumber) {
+      const src = appState.photos[slotNumber];
+      if (src) {
+        const modal = document.getElementById('zoom-modal');
+        document.getElementById('zoom-img').src = src;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      } else {
+        document.getElementById('slot-file-' + slotNumber).click();
+      }
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('zoom-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // =========================================================================
+    // 5. EKSPOR SALINAN PERMANEN (TERTANAM LANGSUNG DI DALAM FILE)
+    // =========================================================================
+    function exportPermanentHtml() {
+      const serializedState = JSON.stringify(appState).replace(/<\/script>/gi, '<\\/script>');
+      const currentHtml = document.documentElement.outerHTML;
+      const injectionTag = `<script>window.__EMBEDDED_PORTFOLIO_STATE__ = ${serializedState};<\/script>`;
+
+      let finalHtml = '';
+      if (currentHtml.includes('window.__EMBEDDED_PORTFOLIO_STATE__')) {
+        finalHtml = '<!DOCTYPE html>\n' + currentHtml.replace(
+          /<script>window\.__EMBEDDED_PORTFOLIO_STATE__\s*=[\s\S]*?<\/script>/,
+          injectionTag
+        );
+      } else {
+        finalHtml = '<!DOCTYPE html>\n' + currentHtml.replace('<head>', `<head>\n${injectionTag}`);
+      }
+
+      const blob = new Blob([finalHtml], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const safeName = appState.nama.toLowerCase().replace(/[^a-z0-9]+/g, '_');
+      a.href = url;
+      a.download = `portofolio_permanen_${safeName}.html`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      showToast('📥 Salinan portofolio permanen (beserta semua foto) berhasil diunduh!');
+    }
+
+    // Inisialisasi saat halaman dimuat
+    window.addEventListener('DOMContentLoaded', async () => {
+      await loadStateFromDB();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
